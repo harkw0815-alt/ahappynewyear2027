@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027年 謹賀新年カウントダウン＆おめでたいスタジオ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 和モダンな明朝体とサンセリフ体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Shippori Mincho"', 'serif'],
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            indigoNight: '#090d1a',
+            deepIndigo: '#111936',
+            goldLeaf: '#e5c158',
+            goldLight: '#fce38a',
+            vermilion: '#d93829',
+            crimson: '#9e1b22',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ベース設定 */
+    body {
+      background-color: #070b14;
+      color: #f8f5ee;
+      font-family: 'Noto Sans JP', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 背景Canvas（金粉＆打ち上げ花火＆煩悩の光の粒） */
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* 金箔グラデーションテキスト */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fff3c4 0%, #e5c158 45%, #b88a28 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ガラスモーフィズム＋和モダン金枠 */
+    .wa-card {
+      background: rgba(15, 23, 46, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 193, 88, 0.3);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(229, 193, 88, 0.05);
+    }
+
+    /* おみくじ結果の和紙風カード */
+    .washi-card {
+      background: linear-gradient(180deg, #fcf9f2 0%, #f4ebd9 100%);
+      color: #1f1a17;
+      border: 2px solid #d4af37;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), inset 0 0 0 4px #fcf9f2, inset 0 0 0 6px rgba(217, 56, 41, 0.38);
+    }
+
+    /* 朱印風スタンプ */
+    .shuin-stamp {
+      border: 2.5px solid #c92a2a;
+      color: #c92a2a;
+      transform: rotate(-8deg);
+      box-shadow: inset 0 0 0 1px rgba(201, 42, 42, 0.35);
+      background: rgba(201, 42, 42, 0.04);
+    }
+
+    /* 除夜の鐘の波紋アニメーション */
+    @keyframes rippleEffect {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(3.2); opacity: 0; }
+    }
+    .bell-ripple {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(229, 193, 88, 0.85);
+      pointer-events: none;
+      animation: rippleEffect 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 煩悩が夜空へ昇って光の粒になるアニメーション */
+    @keyframes floatAscend {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0px);
+      }
+      60% {
+        opacity: 0.85;
+        transform: translateY(-45px) scale(1.06);
+        filter: blur(1px);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(1.15);
+        filter: blur(8px);
+      }
+    }
+    .bonnou-ascend {
+      animation: floatAscend 2.2s ease-out forwards;
+    }
+
+    /* 謹賀新年ポップアップ演出 */
+    @keyframes celebratePop {
+      0% { transform: scale(0.85); opacity: 0; }
+      60% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-celebrate {
+      animation: celebratePop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    /* おみくじ抽選スピナー */
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .spin-wa {
+      animation: spinSlow 2.4s linear infinite;
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #070b14; }
+    ::-webkit-scrollbar-thumb { background: rgba(229, 193, 88, 0.35); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(229, 193, 88, 0.6); }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-vermilion selection:text-white">
+
+  <!-- 背景アニメーションCanvas（金粉・打ち上げ花火・煩悩パーティクル） -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- トースト通知エリア（alertの代替） -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- メインコンテンツラッパー -->
+  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col gap-8 sm:gap-10">
+
+    <!-- ヘッダー：タイトル＆サウンド切替 -->
+    <header class="flex items-center justify-between gap-4 border-b border-goldLeaf/20 pb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-vermilion to-crimson border border-goldLeaf/60 flex items-center justify-center shadow-lg shadow-vermilion/20 shrink-0">
+          <span class="font-serif font-bold text-goldLight text-lg sm:text-xl">未</span>
+        </div>
+        <div>
+          <p class="text-xs text-goldLeaf tracking-widest font-serif">令和九年・丁未（ひのとひつじ）</p>
+          <h1 class="text-lg sm:text-2xl font-serif font-bold text-gold-gradient tracking-wider">2027 迎春カウントダウン</h1>
+        </div>
+      </div>
+
+      <!-- 音声ミュート切替ボタン -->
+      <button id="soundToggleBtn" type="button" aria-label="音声のオン・オフを切り替え"
+        class="flex items-center gap-2 px-3.5 py-2 rounded-full wa-card hover:bg-goldLeaf/15 transition-all text-xs sm:text-sm font-medium text-goldLight border border-goldLeaf/40 active:scale-95">
+        <span id="soundIcon" class="text-base">🔊</span>
+        <span id="soundLabel" class="hidden sm:inline">音声 ON</span>
+      </button>
+    </header>
+
+    <!-- ヒントバナー -->
+    <p class="text-center text-xs sm:text-sm text-goldLight/75 -mt-4">
+      ✨ 夜空の何もない場所をクリック・タップすると打ち上げ花火が上がります ✨
+    </p>
+
+    <!-- ==========================================
+         セクション1：2027年カウントダウンタイマー（日・時・分・秒）
+    ========================================== -->
+    <section class="wa-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+      <!-- 装飾用コーナーライン -->
+      <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-goldLeaf/50 rounded-tl-sm"></div>
+      <div class="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-goldLeaf/50 rounded-tr-sm"></div>
+      <div class="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-goldLeaf/50 rounded-bl-sm"></div>
+      <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-goldLeaf/50 rounded-br-sm"></div>
+
+      <!-- 通常カウントダウン表示 -->
+      <div id="countdownView">
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-vermilion/20 border border-vermilion/50 text-goldLight text-xs sm:text-sm font-serif mb-4">
+          <span class="w-2 h-2 rounded-full bg-vermilion animate-pulse"></span>
+          <span id="timerStatusBadge">2027年（令和9年・未年）まであと</span>
+        </div>
+
+        <!-- 日・時間・分・秒の表示 -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-5 max-w-2xl mx-auto my-4 sm:my-6">
+          <div class="bg-indigoNight/80 border border-goldLeaf/30 rounded-2xl p-2.5 sm:p-5 shadow-inner">
+            <div id="cdDays" class="font-serif font-extrabold text-3xl sm:text-5xl md:text-6xl text-gold-gradient tabular-nums leading-none">00</div>
+            <div class="text-[11px] sm:text-sm text-goldLeaf/80 mt-2 font-serif tracking-widest">日</div>
+          </div>
+          <div class="bg-indigoNight/80 border border-goldLeaf/30 rounded-2xl p-2.5 sm:p-5 shadow-inner">
+            <div id="cdHours" class="font-serif font-extrabold text-3xl sm:text-5xl md:text-6xl text-gold-gradient tabular-nums leading-none">00</div>
+            <div class="text-[11px] sm:text-sm text-goldLeaf/80 mt-2 font-serif tracking-widest">時間</div>
+          </div>
+          <div class="bg-indigoNight/80 border border-goldLeaf/30 rounded-2xl p-2.5 sm:p-5 shadow-inner">
+            <div id="cdMinutes" class="font-serif font-extrabold text-3xl sm:text-5xl md:text-6xl text-gold-gradient tabular-nums leading-none">00</div>
+            <div class="text-[11px] sm:text-sm text-goldLeaf/80 mt-2 font-serif tracking-widest">分</div>
+          </div>
+          <div class="bg-indigoNight/80 border border-goldLeaf/30 rounded-2xl p-2.5 sm:p-5 shadow-inner">
+            <div id="cdSeconds" class="font-serif font-extrabold text-3xl sm:text-5xl md:text-6xl text-gold-gradient tabular-nums leading-none">00</div>
+            <div class="text-[11px] sm:text-sm text-goldLeaf/80 mt-2 font-serif tracking-widest">秒</div>
+          </div>
+        </div>
+
+        <p id="currentJstDisplay" class="text-xs sm:text-sm text-slate-300/80 mb-6 font-mono"></p>
+      </div>
+
+      <!-- 0時達成時のお祝いバナー表示（初期非表示） -->
+      <div id="celebrationView" class="hidden py-4 animate-celebrate">
+        <div class="inline-block px-5 py-1.5 rounded-full bg-gradient-to-r from-vermilion via-crimson to-vermilion border border-goldLeaf text-goldLight font-serif text-sm sm:text-base tracking-widest mb-4 shadow-lg">
+          令和9年・未年（ひつじどし）
+        </div>
+        <h2 class="font-serif font-extrabold text-3xl sm:text-5xl md:text-6xl text-gold-gradient tracking-wider drop-shadow-lg mb-4">
+          謹賀新年 2027 🎍
+        </h2>
+        <p class="font-serif text-base sm:text-xl text-goldLight/95 max-w-lg mx-auto leading-relaxed mb-6">
+          明けましておめでとうございます！<br>
+          令和9年・未年が、あなたにとって穏やかで<br class="sm:hidden">笑顔あふれる実り多き一年になりますように。
+        </p>
+        <button id="extraFireworkBtn" type="button"
+          class="px-6 py-3 rounded-full bg-gradient-to-r from-goldLeaf to-amber-500 text-indigoNight font-bold text-sm sm:text-base shadow-lg shadow-goldLeaf/30 hover:brightness-110 active:scale-95 transition-all">
+          🎆 お祝い花火をさらに打ち上げる
+        </button>
+      </div>
+
+      <!-- リハーサル＆通常表示に戻るボタン -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-goldLeaf/15 mt-4">
+        <button id="rehearsalBtn" type="button"
+          class="px-4 py-2.5 rounded-xl bg-vermilion/85 hover:bg-vermilion text-white text-xs sm:text-sm font-medium shadow-md shadow-vermilion/25 transition-all active:scale-95 flex items-center gap-2">
+          <span>⏱️</span> 5秒前からリハーサル（テスト）
+        </button>
+        <button id="resetRealTimeBtn" type="button"
+          class="px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/90 border border-goldLeaf/30 text-goldLight text-xs sm:text-sm font-medium transition-all active:scale-95 flex items-center gap-2">
+          <span>🔄</span> 通常表示に戻る
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         セクション2：煩悩を払う「除夜の鐘」
+    ========================================== -->
+    <section class="wa-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+      <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+        <!-- 鐘ボタンエリア -->
+        <div class="relative flex flex-col items-center justify-center shrink-0">
+          <div id="bellRippleAnchor" class="relative flex items-center justify-center">
+            <button id="joyaBellBtn" type="button"
+              class="relative z-10 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-amber-900/90 via-stone-900 to-black border-2 border-goldLeaf/70 shadow-2xl shadow-goldLeaf/20 flex flex-col items-center justify-center group hover:border-goldLight transition-all active:scale-90">
+              <span class="text-4xl sm:text-5xl group-hover:scale-110 transition-transform">🔔</span>
+              <span class="font-serif text-xs sm:text-sm text-goldLight mt-1 font-bold tracking-widest">鐘をつく</span>
+            </button>
+          </div>
+          <p class="text-xs text-goldLeaf/80 mt-3 font-serif">
+            ついた回数：<span id="bellCount" class="font-bold text-goldLight text-sm">0</span> / 108 回
+          </p>
+        </div>
+
+        <!-- 煩悩入力エリア -->
+        <div class="flex-1 w-full text-center md:text-left">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-gold-gradient mb-2">
+            煩悩を払う「除夜の鐘」
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+            今年手放したい煩悩やモヤモヤを書いて、深い鐘の音とともに夜空へ光の粒として昇華させましょう。
+          </p>
+
+          <!-- ワンクリック煩悩チップ -->
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 mb-3">
+            <span class="text-[11px] text-goldLeaf/70 mr-1">よくある煩悩：</span>
+            <button type="button" class="bonnou-chip px-2.5 py-1 rounded-full bg-indigoNight/80 hover:bg-goldLeaf/20 border border-goldLeaf/30 text-[11px] text-goldLight transition-colors">つい夜更かし</button>
+            <button type="button" class="bonnou-chip px-2.5 py-1 rounded-full bg-indigoNight/80 hover:bg-goldLeaf/20 border border-goldLeaf/30 text-[11px] text-goldLight transition-colors">衝動買い</button>
+            <button type="button" class="bonnou-chip px-2.5 py-1 rounded-full bg-indigoNight/80 hover:bg-goldLeaf/20 border border-goldLeaf/30 text-[11px] text-goldLight transition-colors">先延ばし癖</button>
+            <button type="button" class="bonnou-chip px-2.5 py-1 rounded-full bg-indigoNight/80 hover:bg-goldLeaf/20 border border-goldLeaf/30 text-[11px] text-goldLight transition-colors">スマホの見すぎ</button>
+            <button type="button" class="bonnou-chip px-2.5 py-1 rounded-full bg-indigoNight/80 hover:bg-goldLeaf/20 border border-goldLeaf/30 text-[11px] text-goldLight transition-colors">運動不足</button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5 relative">
+            <input id="bonnouInput" type="text" maxlength="60"
+              placeholder="手放したい煩悩を入力（空欄のまま鐘だけつくことも可能）"
+              class="flex-1 px-4 py-3 rounded-xl bg-indigoNight/80 border border-goldLeaf/30 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-goldLight transition-colors">
+            <button id="releaseBonnouBtn" type="button"
+              class="px-5 py-3 rounded-xl bg-gradient-to-r from-goldLeaf to-amber-500 text-indigoNight font-bold text-sm hover:brightness-110 active:scale-95 transition-all shrink-0 shadow-md">
+              鐘をついて手放す
+            </button>
+          </div>
+
+          <!-- 手放した煩悩が夜空へ昇る表示エリア -->
+          <div id="bonnouFloatArea" class="min-h-[30px] mt-3 flex items-center justify-center md:justify-start relative overflow-visible">
+            <span class="text-xs text-slate-400/70 italic">ゴーン…という低い余韻が心を整えます</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         セクション3：おめでたい生成スタジオ（完全ローカル完結）
+    ========================================== -->
+    <section class="wa-card rounded-3xl p-5 sm:p-8">
+      <div class="text-center mb-6">
+        <span class="text-xs font-serif tracking-widest text-goldLeaf">完全ローカル生成エンジン</span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-gold-gradient mt-1">
+          ✨ おめでたい生成スタジオ ✨
+        </h3>
+      </div>
+
+      <!-- タブ切り替えボタン -->
+      <div class="grid grid-cols-2 gap-2 sm:gap-4 p-1.5 bg-indigoNight/80 rounded-2xl border border-goldLeaf/25 mb-6">
+        <button id="tabOmikujiBtn" type="button"
+          class="py-3 px-2 sm:px-4 rounded-xl font-serif font-bold text-xs sm:text-base transition-all bg-gradient-to-r from-vermilion to-crimson text-white shadow-md">
+          ⛩️ 新春おみくじ＆2027年の漢字
+        </button>
+        <button id="tabGreetingBtn" type="button"
+          class="py-3 px-2 sm:px-4 rounded-xl font-serif font-bold text-xs sm:text-base transition-all text-slate-300 hover:text-goldLight hover:bg-white/5">
+          🎍 年賀メッセージ＆抱負メーカー
+        </button>
+      </div>
+
+      <!-- タブA：ローカル版「新春おみくじ＆2027年の漢字」 -->
+      <div id="panelOmikuji" class="space-y-6">
+        <form id="omikujiForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="omikujiName" class="block text-xs sm:text-sm font-medium text-goldLight mb-1.5">
+                お名前・ニックネーム（任意）
+              </label>
+              <input id="omikujiName" type="text" maxlength="30" placeholder="例：さくら"
+                class="w-full px-4 py-3 rounded-xl bg-indigoNight/80 border border-goldLeaf/30 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-goldLight">
+            </div>
+            <div>
+              <label for="omikujiWish" class="block text-xs sm:text-sm font-medium text-goldLight mb-1.5">
+                2027年の願い・テーマ（任意）
+              </label>
+              <input id="omikujiWish" type="text" maxlength="80" placeholder="例：新しい趣味を始める、健康第一、旅行に行く"
+                class="w-full px-4 py-3 rounded-xl bg-indigoNight/80 border border-goldLeaf/30 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-goldLight">
+            </div>
+          </div>
+
+          <button id="generateOmikujiBtn" type="submit"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-vermilion via-red-600 to-crimson hover:brightness-110 text-white font-serif font-bold text-base sm:text-lg tracking-wider shadow-lg shadow-vermilion/30 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+            <span>🎋</span> おみくじを引く（2027年の運勢＆漢字）
+          </button>
+        </form>
+
+        <!-- 抽選アニメーション表示 -->
+        <div id="omikujiLoading" class="hidden py-10 text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border-4 border-goldLeaf/20 border-t-goldLeaf spin-wa mb-4">
+            <span class="text-2xl">⛩️</span>
+          </div>
+          <p class="font-serif text-goldLight text-base animate-pulse">御神籤（おみくじ）をシャカシャカ振っています…</p>
+        </div>
+
+        <!-- おみくじ結果カード（和紙風＋朱印風スタンプ） -->
+        <div id="omikujiResult" class="hidden">
+          <div class="washi-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+            <!-- 朱印風スタンプ -->
+            <div class="shuin-stamp absolute top-5 right-5 sm:top-7 sm:right-7 w-14 h-14 sm:w-16 sm:h-16 rounded-lg flex flex-col items-center justify-center font-serif font-bold leading-tight select-none pointer-events-none opacity-80">
+              <span class="text-[10px] sm:text-xs tracking-widest">令和九</span>
+              <span class="text-xs sm:text-sm tracking-widest">迎春印</span>
+            </div>
+
+            <!-- 上部の運勢ヘッダー -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-vermilion/30 pb-4 mb-6 pr-16 sm:pr-20">
+              <div>
+                <p class="text-xs font-serif text-vermilion font-bold tracking-widest">令和九年・未年 新春御神籤</p>
+                <p id="resOmikujiUser" class="text-sm font-serif text-stone-600 mt-0.5"></p>
+              </div>
+              <div class="inline-flex self-start sm:self-auto px-5 py-2 rounded-lg bg-vermilion text-white font-serif font-extrabold text-2xl sm:text-3xl tracking-widest shadow-md">
+                <span id="resFortune">大吉</span>
+              </div>
+            </div>
+
+            <!-- 2027年の漢字一文字 -->
+            <div class="flex flex-col sm:flex-row items-center gap-5 bg-white/75 rounded-xl p-5 border border-amber-200 mb-6">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-stone-900 to-stone-800 border-2 border-goldLeaf flex flex-col items-center justify-center shrink-0 shadow-lg">
+                <span class="text-[10px] text-goldLeaf font-serif tracking-widest mb-0.5">2027年の漢字</span>
+                <span id="resKanji" class="font-serif font-extrabold text-5xl sm:text-6xl text-goldLight leading-none">翔</span>
+              </div>
+              <div class="text-center sm:text-left">
+                <h4 class="font-serif font-bold text-stone-800 text-base sm:text-lg mb-1">未年のあなたへ贈る「今年の漢字」</h4>
+                <p id="resKanjiReason" class="text-sm text-stone-700 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- 総合運メッセージ -->
+            <div class="mb-5">
+              <h4 class="font-serif font-bold text-vermilion text-sm tracking-widest mb-2 flex items-center gap-1.5">
+                <span>📜</span> 総合運・新年のご神託
+              </h4>
+              <p id="resGeneral" class="font-serif text-sm sm:text-base text-stone-800 leading-relaxed bg-amber-50/85 p-4 rounded-xl border border-amber-200/80"></p>
+            </div>
+
+            <!-- 運勢詳細グリッド -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm mb-5">
+              <div class="bg-white/80 p-3.5 rounded-xl border border-amber-200/80">
+                <span class="block text-xs font-bold text-vermilion mb-1">🌠 願望</span>
+                <span id="resWishDetail" class="text-stone-800"></span>
+              </div>
+              <div class="bg-white/80 p-3.5 rounded-xl border border-amber-200/80">
+                <span class="block text-xs font-bold text-amber-800 mb-1">💼 仕事・学業</span>
+                <span id="resWorkDetail" class="text-stone-800"></span>
+              </div>
+              <div class="bg-white/80 p-3.5 rounded-xl border border-amber-200/80">
+                <span class="block text-xs font-bold text-amber-700 mb-1">💰 金運</span>
+                <span id="resMoneyDetail" class="text-stone-800"></span>
+              </div>
+              <div class="bg-white/80 p-3.5 rounded-xl border border-amber-200/80">
+                <span class="block text-xs font-bold text-rose-700 mb-1">🤝 対人運</span>
+                <span id="resRelationDetail" class="text-stone-800"></span>
+              </div>
+            </div>
+
+            <!-- ラッキーアイテム＆カラー -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm mb-6">
+              <div class="bg-amber-50/90 p-3.5 rounded-xl border border-amber-300/70">
+                <span class="block text-xs font-bold text-amber-800 mb-1">🍀 ラッキーアイテム</span>
+                <span id="resLuckyItem" class="font-medium text-stone-800"></span>
+              </div>
+              <div class="bg-amber-50/90 p-3.5 rounded-xl border border-amber-300/70">
+                <span class="block text-xs font-bold text-vermilion mb-1">🎨 ラッキーカラー</span>
+                <span id="resLuckyColor" class="font-medium text-stone-800"></span>
+              </div>
+            </div>
+
+            <!-- 結果コピーボタン -->
+            <div class="text-center">
+              <button id="copyOmikujiBtn" type="button"
+                class="px-6 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-goldLight text-xs sm:text-sm font-medium shadow-md transition-all active:scale-95 inline-flex items-center gap-2">
+                <span>📋</span> おみくじ結果をコピーしてシェア
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- タブB：ローカル版「年賀メッセージ＆新年の抱負メーカー」 -->
+      <div id="panelGreeting" class="hidden space-y-6">
+        <form id="greetingForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="greetingTarget" class="block text-xs sm:text-sm font-medium text-goldLight mb-1.5">
+                送る相手
+              </label>
+              <select id="greetingTarget"
+                class="w-full px-3.5 py-3 rounded-xl bg-indigoNight/90 border border-goldLeaf/30 text-white text-sm focus:outline-none focus:border-goldLight">
+                <option value="friend">友人・同僚</option>
+                <option value="business">上司・取引先</option>
+                <option value="family">家族・親戚</option>
+                <option value="sns">SNSフォロワー</option>
+              </select>
+            </div>
+            <div>
+              <label for="greetingTone" class="block text-xs sm:text-sm font-medium text-goldLight mb-1.5">
+                トーン（雰囲気）
+              </label>
+              <select id="greetingTone"
+                class="w-full px-3.5 py-3 rounded-xl bg-indigoNight/90 border border-goldLeaf/30 text-white text-sm focus:outline-none focus:border-goldLight">
+                <option value="formal">丁寧・フォーマル</option>
+                <option value="friendly">親しみやすい</option>
+                <option value="humor">未年ユーモア入り</option>
+              </select>
+            </div>
+            <div>
+              <label for="greetingKeyword" class="block text-xs sm:text-sm font-medium text-goldLight mb-1.5">
+                抱負・入れたいキーワード（任意）
+              </label>
+              <input id="greetingKeyword" type="text" maxlength="40" placeholder="例：健康第一、新しい挑戦、旅行"
+                class="w-full px-4 py-3 rounded-xl bg-indigoNight/80 border border-goldLeaf/30 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-goldLight">
+            </div>
+          </div>
+
+          <button id="generateGreetingBtn" type="submit"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-goldLeaf to-amber-500 hover:brightness-110 text-indigoNight font-serif font-bold text-base sm:text-lg tracking-wider shadow-lg shadow-goldLeaf/25 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+            <span>✍️</span> 年賀メッセージを3パターン作成
+          </button>
+        </form>
+
+        <!-- 生成されたメッセージ3パターン -->
+        <div id="greetingResultsWrapper" class="hidden space-y-4">
+          <div id="greetingResults" class="grid grid-cols-1 gap-4">
+            <!-- JSで動的にカードを追加 -->
+          </div>
+          <div class="text-center pt-2">
+            <button id="regenerateGreetingBtn" type="button"
+              class="px-5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-goldLeaf/40 text-goldLight text-xs sm:text-sm font-medium transition-all active:scale-95 inline-flex items-center gap-2">
+              <span>🎲</span> 別パターンを作る
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="text-center text-xs text-slate-400/75 pb-6 space-y-1 font-serif">
+      <p>良いお年をお迎えください ＆ 2027年（令和9年・未年）も素晴らしい一年になりますように 🎍✨</p>
+      <p class="text-[11px] text-slate-500 font-sans">完全ローカル動作・GitHub Pages対応（外部API通信なし）</p>
+    </footer>
+  </div>
+
+  <!-- ==========================================
+       JavaScript ロジック（完全ブラウザ完結）
+  ========================================== -->
+  <script>
+    /**
+     * =================================================================
+     * 1. ユーティリティ：トースト通知・コピー・ランダム選択
+     * =================================================================
+     */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-red-900/95 border-red-400 text-white'
+        : 'bg-indigoNight/95 border-goldLeaf text-goldLight';
+      toast.className = `px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${bgClass}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 クリップボードにコピーしました！');
+      } catch (err) {
+        showToast('コピーに失敗しました。手動で選択してコピーしてください。', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function pickWeighted(items) {
+      const totalWeight = items.reduce((sum, item) => sum + item.weight, 0);
+      let r = Math.random() * totalWeight;
+      for (const item of items) {
+        r -= item.weight;
+        if (r <= 0) return item;
+      }
+      return items[0];
+    }
+
+    /**
+     * =================================================================
+     * 2. Web Audio API サウンドエンジン（完全ローカル合成）
+     * =================================================================
+     */
+    const SoundEngine = {
+      ctx: null,
+      isMuted: false,
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      toggleMute() {
+        this.isMuted = !this.isMuted;
+        const icon = document.getElementById('soundIcon');
+        const label = document.getElementById('soundLabel');
+        if (this.isMuted) {
+          icon.textContent = '🔇';
+          label.textContent = '音声 OFF';
+          showToast('🔇 音声をミュートにしました');
+        } else {
+          this.init();
+          icon.textContent = '🔊';
+          label.textContent = '音声 ON';
+          showToast('🔊 音声をオンにしました');
+        }
+      },
+
+      // カウントダウン音
+      playTick(isFinalThree = false) {
+        if (this.isMuted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = isFinalThree ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(isFinalThree ? 880 : 520, now);
+        osc.frequency.exponentialRampToValueAtTime(isFinalThree ? 440 : 220, now + 0.12);
+
+        gain.gain.setValueAtTime(isFinalThree ? 0.22 : 0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      },
+
+      // 除夜の鐘の音（低い金属的なうなりと長い余韻）
+      playJoyaBell() {
+        if (this.isMuted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const freqs = [108, 109.6, 218, 330, 512];
+        const gains = [0.35, 0.26, 0.14, 0.08, 0.04];
+        const durations = [5.0, 4.7, 3.4, 2.3, 1.5];
+
+        freqs.forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = i < 2 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          osc.frequency.exponentialRampToValueAtTime(f * 0.991, now + durations[i]);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(gains[i], now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + durations[i]);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + durations[i] + 0.1);
+        });
+      },
+
+      // 打ち上げ花火の音（打ち上げヒュー音＋破裂ドン音）
+      playFireworkBurst() {
+        if (this.isMuted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+
+        // 短い打ち上げ音
+        const launchOsc = this.ctx.createOscillator();
+        const launchGain = this.ctx.createGain();
+        launchOsc.type = 'sine';
+        launchOsc.frequency.setValueAtTime(320, now);
+        launchOsc.frequency.exponentialRampToValueAtTime(980, now + 0.12);
+        launchGain.gain.setValueAtTime(0.04, now);
+        launchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        launchOsc.connect(launchGain);
+        launchGain.connect(this.ctx.destination);
+        launchOsc.start(now);
+        launchOsc.stop(now + 0.14);
+
+        // 破裂音
+        const burstStart = now + 0.08;
+        const bufferSize = this.ctx.sampleRate * 0.48;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.13));
+        }
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(950, burstStart);
+        filter.frequency.exponentialRampToValueAtTime(160, burstStart + 0.42);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.2, burstStart);
+        gain.gain.exponentialRampToValueAtTime(0.001, burstStart + 0.45);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start(burstStart);
+      },
+
+      // 0時達成時の華やかな和風お祝いサウンド（ヨナ抜き長音階）
+      playCelebrationFanfare() {
+        if (this.isMuted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1318.51];
+        notes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const start = now + idx * 0.095;
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, start);
+
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.16, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 1.3);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 1.35);
+        });
+      }
+    };
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      SoundEngine.toggleMute();
+    });
+
+    /**
+     * =================================================================
+     * 3. HTML5 Canvas 背景演出（金粉・打ち上げ花火・煩悩の光の粒）
+     * =================================================================
+     */
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let cw = window.innerWidth;
+    let ch = window.innerHeight;
+
+    function resizeCanvas() {
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // 金粉パーティクル
+    const goldDust = [];
+    for (let i = 0; i < 60; i++) {
+      goldDust.push({
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        r: Math.random() * 2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: Math.random() * 0.4 + 0.15,
+        alpha: Math.random() * 0.6 + 0.2,
+        twinkle: Math.random() * Math.PI * 2
+      });
+    }
+
+    // 花火＆昇華パーティクル
+    const fireworkParticles = [];
+    const FIREWORK_COLORS = [
+      '#fce38a', '#e5c158', '#ff4d4d', '#ff9f43',
+      '#ff6b81', '#70a1ff', '#7bed9f', '#ffffff'
+    ];
+
+    function launchFirework(x, y, playSound = true) {
+      const count = 50 + Math.floor(Math.random() * 30);
+      const mainColor = pickRandom(FIREWORK_COLORS);
+      const subColor = pickRandom(FIREWORK_COLORS);
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+        const speed = Math.random() * 4.6 + 1.8;
+        fireworkParticles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: 0.055,
+          alpha: 1,
+          decay: Math.random() * 0.015 + 0.012,
+          color: i % 3 === 0 ? subColor : mainColor,
+          size: Math.random() * 2.5 + 1.2
+        });
+      }
+      if (playSound) {
+        SoundEngine.playFireworkBurst();
+      }
+    }
+
+    // 煩悩が光の粒になって夜空へ昇るパーティクル
+    function spawnAscendSparks(x, y) {
+      for (let i = 0; i < 28; i++) {
+        fireworkParticles.push({
+          x: x + (Math.random() - 0.5) * 140,
+          y: y + (Math.random() - 0.5) * 20,
+          vx: (Math.random() - 0.5) * 1.2,
+          vy: -(Math.random() * 2.6 + 1.2),
+          gravity: -0.02, // 上昇
+          alpha: 1,
+          decay: Math.random() * 0.012 + 0.008,
+          color: i % 2 === 0 ? '#fce38a' : '#ffffff',
+          size: Math.random() * 2.2 + 1.0
+        });
+      }
+    }
+
+    // 画面クリック・タップで花火を打ち上げる
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button, input, select, textarea, a')) return;
+      launchFirework(e.clientX, e.clientY, true);
+    });
+
+    function animateCanvas() {
+      ctx.fillStyle = 'rgba(7, 11, 20, 0.22)';
+      ctx.fillRect(0, 0, cw, ch);
+
+      // 金粉描画
+      goldDust.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.twinkle += 0.03;
+
+        if (p.y > ch + 10) { p.y = -10; p.x = Math.random() * cw; }
+        if (p.x < -10) p.x = cw + 10;
+        if (p.x > cw + 10) p.x = -10;
+
+        const currentAlpha = p.alpha * (0.6 + 0.4 * Math.sin(p.twinkle));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(229, 193, 88, ${currentAlpha})`;
+        ctx.fill();
+      });
+
+      // 花火＆光の粒パーティクル描画
+      for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+        const fp = fireworkParticles[i];
+        fp.vx *= 0.97;
+        fp.vy *= 0.97;
+        fp.vy += fp.gravity;
+        fp.x += fp.vx;
+        fp.y += fp.vy;
+        fp.alpha -= fp.decay;
+
+        if (fp.alpha <= 0) {
+          fireworkParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = fp.alpha;
+        ctx.beginPath();
+        ctx.arc(fp.x, fp.y, fp.size, 0, Math.PI * 2);
+        ctx.fillStyle = fp.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = fp.color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    window.onload = function () {
+      animateCanvas();
+    };
+
+    /**
+     * =================================================================
+     * 4. 2027年カウントダウンタイマー（日・時・分・秒 & リハーサル）
+     * =================================================================
+     */
+    const TARGET_2027_JST = new Date('2027-01-01T00:00:00+09:00').getTime();
+    let isRehearsalMode = false;
+    let rehearsalTargetTime = 0;
+    let hasCelebrated = false;
+    let lastSecondPlayed = -1;
+    let celebrationInterval = null;
+
+    const elDays = document.getElementById('cdDays');
+    const elHours = document.getElementById('cdHours');
+    const elMinutes = document.getElementById('cdMinutes');
+    const elSeconds = document.getElementById('cdSeconds');
+    const elCurrentJst = document.getElementById('currentJstDisplay');
+    const elCountdownView = document.getElementById('countdownView');
+    const elCelebrationView = document.getElementById('celebrationView');
+    const elTimerBadge = document.getElementById('timerStatusBadge');
+
+    function triggerCelebration() {
+      if (hasCelebrated) return;
+      hasCelebrated = true;
+
+      elCountdownView.classList.add('hidden');
+      elCelebrationView.classList.remove('hidden');
+
+      SoundEngine.playCelebrationFanfare();
+
+      // 盛大な連続打ち上げ花火
+      let burstCount = 0;
+      const fireBurst = () => {
+        const rx = cw * (0.15 + Math.random() * 0.7);
+        const ry = ch * (0.12 + Math.random() * 0.45);
+        launchFirework(rx, ry, true);
+        burstCount++;
+        if (burstCount >= 14) {
+          clearInterval(celebrationInterval);
+          celebrationInterval = null;
+        }
+      };
+      fireBurst();
+      celebrationInterval = setInterval(fireBurst, 520);
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const target = isRehearsalMode ? rehearsalTargetTime : TARGET_2027_JST;
+      const diff = target - now;
+
+      const jstStr = new Intl.DateTimeFormat('ja-JP', {
+        timeZone: 'Asia/Tokyo',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      }).format(new Date(now));
+
+      elCurrentJst.textContent = isRehearsalMode
+        ? `リハーサル実行中（実際の日本時間：${jstStr}）`
+        : `現在の日本時間（JST）：${jstStr}`;
+
+      if (diff <= 0) {
+        elDays.textContent = '00';
+        elHours.textContent = '00';
+        elMinutes.textContent = '00';
+        elSeconds.textContent = '00';
+        triggerCelebration();
+        return;
+      }
+
+      const totalSeconds = Math.ceil(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      elDays.textContent = String(days).padStart(2, '0');
+      elHours.textContent = String(hours).padStart(2, '0');
+      elMinutes.textContent = String(minutes).padStart(2, '0');
+      elSeconds.textContent = String(seconds).padStart(2, '0');
+
+      if (totalSeconds <= 10 && totalSeconds !== lastSecondPlayed) {
+        lastSecondPlayed = totalSeconds;
+        SoundEngine.playTick(totalSeconds <= 3);
+      }
+    }
+
+    setInterval(updateCountdown, 200);
+    updateCountdown();
+
+    document.getElementById('rehearsalBtn').addEventListener('click', () => {
+      SoundEngine.init();
+      isRehearsalMode = true;
+      hasCelebrated = false;
+      lastSecondPlayed = -1;
+      if (celebrationInterval) clearInterval(celebrationInterval);
+
+      rehearsalTargetTime = Date.now() + 5400;
+      elCountdownView.classList.remove('hidden');
+      elCelebrationView.classList.add('hidden');
+      elTimerBadge.textContent = '【リハーサル中】2027年まであと';
+      showToast('⏱️ 5秒前からの年越しリハーサルを開始しました！');
+      updateCountdown();
+    });
+
+    document.getElementById('resetRealTimeBtn').addEventListener('click', () => {
+      isRehearsalMode = false;
+      hasCelebrated = false;
+      lastSecondPlayed = -1;
+      if (celebrationInterval) clearInterval(celebrationInterval);
+
+      elCountdownView.classList.remove('hidden');
+      elCelebrationView.classList.add('hidden');
+      elTimerBadge.textContent = '2027年（令和9年・未年）まであと';
+      showToast('🔄 通常のカウントダウン表示に戻しました');
+      updateCountdown();
+    });
+
+    document.getElementById('extraFireworkBtn').addEventListener('click', () => {
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          launchFirework(
+            cw * (0.2 + Math.random() * 0.6),
+            ch * (0.15 + Math.random() * 0.4),
+            true
+          );
+        }, i * 250);
+      }
+    });
+
+    /**
+     * =================================================================
+     * 5. 煩悩を払う「除夜の鐘」機能（ワンクリックチップ＋光の粒昇華）
+     * =================================================================
+     */
+    let bellCount = 0;
+    const elBellCount = document.getElementById('bellCount');
+    const elBellAnchor = document.getElementById('bellRippleAnchor');
+    const elBonnouInput = document.getElementById('bonnouInput');
+    const elBonnouFloatArea = document.getElementById('bonnouFloatArea');
+
+    // 煩悩チップのワンクリック入力
+    document.querySelectorAll('.bonnou-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        elBonnouInput.value = chip.textContent;
+        elBonnouInput.focus();
+      });
+    });
+
+    function ringJoyaBell(releaseText = '') {
+      SoundEngine.playJoyaBell();
+      bellCount++;
+      elBellCount.textContent = bellCount;
+
+      // 波紋エフェクト
+      const ripple = document.createElement('div');
+      ripple.className = 'bell-ripple w-28 h-28 sm:w-32 sm:h-32';
+      elBellAnchor.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 2200);
+
+      // 煩悩の昇華演出（テキスト上昇＋Canvasの光の粒）
+      const rect = elBonnouFloatArea.getBoundingClientRect();
+      spawnAscendSparks(rect.left + rect.width * 0.35, rect.top);
+
+      if (releaseText.trim()) {
+        elBonnouFloatArea.innerHTML = '';
+        const span = document.createElement('span');
+        span.className = 'inline-block px-3.5 py-1 rounded-full bg-goldLeaf/20 border border-goldLeaf/50 text-goldLight text-xs sm:text-sm font-serif bonnou-ascend';
+        span.textContent = `✨「${releaseText.trim()}」が光の粒になって夜空へ消えました…`;
+        elBonnouFloatArea.appendChild(span);
+        elBonnouInput.value = '';
+      } else if (bellCount === 108) {
+        showToast('🔔 108回の除夜の鐘をつき終えました！清らかな心で新年へ！');
+      }
+    }
+
+    document.getElementById('joyaBellBtn').addEventListener('click', () => {
+      ringJoyaBell(elBonnouInput.value);
+    });
+
+    document.getElementById('releaseBonnouBtn').addEventListener('click', () => {
+      ringJoyaBell(elBonnouInput.value);
+    });
+
+    /**
+     * =================================================================
+     * 6. タブ切り替え
+     * =================================================================
+     */
+    const tabOmikujiBtn = document.getElementById('tabOmikujiBtn');
+    const tabGreetingBtn = document.getElementById('tabGreetingBtn');
+    const panelOmikuji = document.getElementById('panelOmikuji');
+    const panelGreeting = document.getElementById('panelGreeting');
+
+    function switchTab(activeTab) {
+      if (activeTab === 'omikuji') {
+        panelOmikuji.classList.remove('hidden');
+        panelGreeting.classList.add('hidden');
+        tabOmikujiBtn.className = 'py-3 px-2 sm:px-4 rounded-xl font-serif font-bold text-xs sm:text-base transition-all bg-gradient-to-r from-vermilion to-crimson text-white shadow-md';
+        tabGreetingBtn.className = 'py-3 px-2 sm:px-4 rounded-xl font-serif font-bold text-xs sm:text-base transition-all text-slate-300 hover:text-goldLight hover:bg-white/5';
+      } else {
+        panelOmikuji.classList.add('hidden');
+        panelGreeting.classList.remove('hidden');
+        tabGreetingBtn.className = 'py-3 px-2 sm:px-4 rounded-xl font-serif font-bold text-xs sm:text-base transition-all bg-gradient-to-r from-goldLeaf to-amber-500 text-indigoNight shadow-md';
+        tabOmikujiBtn.className = 'py-3 px-2 sm:px-4 rounded-xl font-serif font-bold text-xs sm:text-base transition-all text-slate-300 hover:text-goldLight hover:bg-white/5';
+      }
+    }
+
+    tabOmikujiBtn.addEventListener('click', () => switchTab('omikuji'));
+    tabGreetingBtn.addEventListener('click', () => switchTab('greeting'));
+
+    /**
+     * =================================================================
+     * 7. ローカル版「新春おみくじ＆2027年の漢字」エンジン
+     * =================================================================
+     */
+    const FORTUNES = [
+      { label: '大大吉', weight: 8, intro: 'めったに出ない極上の大運気！2027年は追い風が吹き続け、思い描いた未来が次々と現実になります。' },
+      { label: '大吉', weight: 28, intro: '晴れやかな光に包まれる素晴らしい一年。迷っていたことにも自信を持って一歩踏み出せる年です。' },
+      { label: '中吉', weight: 26, intro: '穏やかで着実に運気が上昇する好調な一年。日々の丁寧な積み重ねが秋頃に大きな実りをもたらします。' },
+      { label: '吉', weight: 20, intro: '心安らかに過ごせる安定した運気。身近な人との何気ない会話の中に、幸運のヒントが隠れています。' },
+      { label: '小吉', weight: 12, intro: '小さな幸せがコツコツと積み重なる一年。焦らず自分のペースを守ることで、自然と道が開けていきます。' },
+      { label: '末吉', weight: 6, intro: 'これからぐんぐん伸びていく「伸びしろ」たっぷりの運気！後半に向けて嬉しい展開が待っています。' }
+    ];
+
+    // 20種類以上の「2027年の漢字」（未年エピソード付き）
+    const KANJI_LIST = [
+      { char: '翔', desc: '羊が柔らかな草原を軽やかに駆けるように、これまでの枠を飛び越えて大きく羽ばたける一年になります。' },
+      { char: '輝', desc: 'あなた本来の魅力が陽だまりのように輝き、周囲の人まで明るく照らす存在として活躍できる年です。' },
+      { char: '結', desc: '毛糸を丁寧に編み上げるように、大切な人との絆やこれまでの努力が美しい形となって結ばれます。' },
+      { char: '和', desc: '群れで仲良く支え合う羊のように、穏やかな調和と心地よい居場所に恵まれる幸せな一年です。' },
+      { char: '挑', desc: '柔らかな心の中に秘めた情熱が芽吹く年。新しいことへの挑戦が、予想以上の成長を運んできます。' },
+      { char: '実', desc: 'これまでコツコツと育ててきた種が、2027年に豊かな果実となって手元に届く実り多き一年です。' },
+      { char: '光', desc: '迷いを晴らす希望の光が差し込む年。直感を信じて進む先に、明るい未来が広がっています。' },
+      { char: '咲', desc: '春風に誘われるように、あなたの才能や笑顔が満開の花となって咲き誇る華やかな一年になります。' },
+      { char: '縁', desc: '未年は「ご縁を紡ぐ年」。思いがけない出会いや再会が、人生を豊かに彩る宝物になっていきます。' },
+      { char: '穏', desc: '羊の毛のようにふんわりと優しく、心穏やかに自分らしく過ごせる癒やしと安らぎの一年です。' },
+      { char: '躍', desc: '心が躍るようなワクワクする出来事が次々と舞い込み、毎日が新鮮な喜びに満ちあふれる年です。' },
+      { char: '昇', desc: '朝日が昇るように運気がぐんぐん上向く一年。視座が高まり、新しい景色を楽しめるでしょう。' },
+      { char: '笑', desc: '「笑う門には福来る」を体現する年。あなたの笑顔が周囲を和ませ、さらに大きな福を呼び込みます。' },
+      { char: '進', desc: '一歩ずつでも確実に前へ進める年。歩みを止めない誠実さが、やがて大きな目標へと到達させます。' },
+      { char: '豊', desc: '物質面だけでなく、心のゆとりや時間の充実など、あらゆる面で「豊かさ」を実感できる一年です。' },
+      { char: '紡', desc: '一本の糸を大切に紡ぐように、日々の小さな幸せを丁寧に織り上げて素敵な物語を作れる年です。' },
+      { char: '晴', desc: 'モヤモヤしていた霧がすっきりと晴れ渡り、清々しい青空のような気持ちで前進できる一年です。' },
+      { char: '誠', desc: '誠実な姿勢がしっかりと評価され、厚い信頼と揺るぎない安心感を手に入れられる年になります。' },
+      { char: '潤', desc: '乾いた大地に恵みの雨が降るように、心にもお財布にも心地よい潤いがもたらされる一年です。' },
+      { char: '福', desc: '思いがけないラッキーや小さな祝福が何度も訪れる、まさに福に愛されたおめでたい一年です。' },
+      { char: '温', desc: '羊のぬくもりのように、優しさと温もりに包まれながら大切な人たちと心を通わせられる年です。' },
+      { char: '彩', desc: '趣味や学び、旅などを通じて毎日に鮮やかな彩りが加わり、記憶に残る充実した一年になります。' }
+    ];
+
+    const WISH_DETAILS = [
+      '焦らずとも春先から自然と追い風が吹き、叶う兆しが見えてきます。',
+      '言葉にして周囲に伝えることで、思わぬ協力者が現れて叶います。',
+      '小さな一歩を年明けすぐに踏み出すと、予想以上のスピードで実現します。',
+      '一度立ち止まって楽しむ余裕を持つほど、理想に近い形で叶うでしょう。',
+      'コツコツ続けることで後半に大きく花開きます。自分を信じて吉。'
+    ];
+
+    const WORK_DETAILS = [
+      'チームでの協力や相談が吉。周囲の知恵を借りると大きな成果に。',
+      '新しいスキルや知識の吸収力が抜群。興味のある分野に飛び込んで正解。',
+      '丁寧な仕事ぶりが高く評価され、信頼とチャンスが巡ってきます。',
+      '効率化や整理整頓を心がけると、余裕が生まれて実力を発揮できます。',
+      '閃きが冴えわたる年。自分のアイデアを積極的に発信して吉。'
+    ];
+
+    const MONEY_DETAILS = [
+      '自己投資や「心がときめく体験」に使うと、巡り巡って大きく返ってきます。',
+      '固定費の見直しや小さな貯蓄習慣が、年末に嬉しいゆとりを生みます。',
+      '思いがけない臨時収入やお得なご縁に恵まれやすい好調な運気。',
+      '計画的な買い物を心がけることで、納得感のある豊かな使い方ができます。',
+      '人へのちょっとした気配りや贈り物が、金運アップの鍵になります。'
+    ];
+
+    const RELATION_DETAILS = [
+      '羊の群れのように温かく支え合える、居心地の良い人間関係が広がります。',
+      '久しぶりの友人への連絡が、素敵な再会と楽しい計画につながります。',
+      '聞き役に回ることで信頼が深まり、大切なパートナーシップが育ちます。',
+      '共通の趣味や学びの場を通じて、価値観の合う新しい仲間に出会えそう。',
+      '感謝の言葉をこまめに伝えることで、周囲からの愛情と応援が倍増します。'
+    ];
+
+    const LUCKY_ITEMS = [
+      'ふわっと温かいマフラーやブランケット',
+      '金色や真鍮のワンポイント小物',
+      'お気に入りのマグカップとほうじ茶',
+      '新しいノートと書き心地の良いペン',
+      '柑橘系・ヒノキ系の香りアイテム',
+      '季節の花を一輪飾った小さな花瓶',
+      '肌触りの良いハンカチ・タオル',
+      '和菓子（特にどら焼きや抹茶スイーツ）'
+    ];
+
+    const LUCKY_COLORS = [
+      'シャンパンゴールド（金運・華やかさ）',
+      '朱色・バーミリオン（活力・魔除け）',
+      '生成り・アイボリー（未年の調和・癒やし）',
+      '抹茶グリーン（健康・リフレッシュ）',
+      '藍色・ディープネイビー（知性・集中力）',
+      '桜ピンク（ご縁・優しさ）',
+      '山吹色（笑顔・ポジティブ）'
+    ];
+
+    let lastOmikujiCopyText = '';
+
+    document.getElementById('omikujiForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      SoundEngine.init();
+
+      const name = document.getElementById('omikujiName').value.trim();
+      const wish = document.getElementById('omikujiWish').value.trim();
+
+      const btn = document.getElementById('generateOmikujiBtn');
+      const loading = document.getElementById('omikujiLoading');
+      const resultBox = document.getElementById('omikujiResult');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      loading.classList.remove('hidden');
+      resultBox.classList.add('hidden');
+
+      // 短い抽選アニメーションの後に結果を表示
+      setTimeout(() => {
+        const fortune = pickWeighted(FORTUNES);
+        const kanji = pickRandom(KANJI_LIST);
+        const wishDetail = pickRandom(WISH_DETAILS);
+        const workDetail = pickRandom(WORK_DETAILS);
+        const moneyDetail = pickRandom(MONEY_DETAILS);
+        const relationDetail = pickRandom(RELATION_DETAILS);
+        const luckyItem = pickRandom(LUCKY_ITEMS);
+        const luckyColor = pickRandom(LUCKY_COLORS);
+
+        const userLabel = name ? `${name} 様へのご神託` : 'あなたへのご神託';
+        let generalText = fortune.intro;
+        if (wish) {
+          generalText += ` 特に「${wish}」というテーマには、未年ならではの柔らかな追い風が吹いています。楽しみながら取り組むことが開運の秘訣です。`;
+        } else {
+          generalText += ' 2027年・未年は、焦らず自分のペースを大切にしながら周囲と温かく支え合うことで、自然と幸運が舞い込んできます。';
+        }
+
+        document.getElementById('resOmikujiUser').textContent = userLabel;
+        document.getElementById('resFortune').textContent = fortune.label;
+        document.getElementById('resKanji').textContent = kanji.char;
+        document.getElementById('resKanjiReason').textContent = kanji.desc;
+        document.getElementById('resGeneral').textContent = generalText;
+        document.getElementById('resWishDetail').textContent = wish ? `「${wish}」は、${wishDetail}` : wishDetail;
+        document.getElementById('resWorkDetail').textContent = workDetail;
+        document.getElementById('resMoneyDetail').textContent = moneyDetail;
+        document.getElementById('resRelationDetail').textContent = relationDetail;
+        document.getElementById('resLuckyItem').textContent = luckyItem;
+        document.getElementById('resLuckyColor').textContent = luckyColor;
+
+        lastOmikujiCopyText = `【2027年 新春おみくじ結果⛩️】\n` +
+          (name ? `お名前：${name}\n` : '') +
+          `運勢：${fortune.label}\n` +
+          `2027年の漢字：「${kanji.char}」\n` +
+          `ご神託：${generalText}\n` +
+          `ラッキーアイテム：${luckyItem}\n` +
+          `ラッキーカラー：${luckyColor}\n` +
+          `#謹賀新年2027 #未年おみくじ`;
+
+        loading.classList.add('hidden');
+        resultBox.classList.remove('hidden');
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+
+        launchFirework(cw * 0.5, ch * 0.28, true);
+      }, 650);
+    });
+
+    document.getElementById('copyOmikujiBtn').addEventListener('click', () => {
+      if (lastOmikujiCopyText) {
+        copyTextToClipboard(lastOmikujiCopyText);
+      }
+    });
+
+    /**
+     * =================================================================
+     * 8. ローカル版「年賀メッセージ＆新年の抱負メーカー」（3パターン生成）
+     * =================================================================
+     */
+    const GREETING_DB = {
+      openings: {
+        formal: {
+          friend: ['明けましておめでとうございます。', '謹んで新年のご挨拶を申し上げます。', '新春のお慶びを申し上げます。'],
+          business: ['謹んで新年のご挨拶を申し上げます。', '明けましておめでとうございます。旧年中は格別のご高配を賜り、厚く御礼申し上げます。', '謹賀新年。旧年中は大変お世話になりました。'],
+          family: ['明けましておめでとうございます。', '新年明けましておめでとうございます。皆お元気でお過ごしのことと存じます。', '謹んで新春のお慶びを申し上げます。'],
+          sns: ['明けましておめでとうございます🎍', '謹賀新年 2027🌅 いつもご覧いただきありがとうございます。', '新年明けましておめでとうございます✨']
+        },
+        friendly: {
+          friend: ['あけおめ！2027年スタートだね🎍✨', '明けましておめでとう！去年もありがとう🙌', 'Happy New Year 2027! 🎆 今年もよろしくね！'],
+          business: ['明けましておめでとうございます！昨年は大変お世話になりました。', '新年明けましておめでとうございます🎍 昨年もたくさん助けていただきありがとうございました。', '謹賀新年！昨年は充実したお仕事をさせていただき感謝しております。'],
+          family: ['あけましておめでとう！🎍 今年もみんな元気に過ごそうね。', '明けましておめでとうございます！昨年もありがとう😊', 'Happy New Year 2027! 家族みんなにとって素敵な一年になりますように✨'],
+          sns: ['あけましておめでとうございますー！🎍✨', '2027年スタート！今年もよろしくお願いします🌅', 'Happy New Year 2027! 🎆 今年もたくさん交流できたら嬉しいです！']
+        },
+        humor: {
+          friend: ['あけおめ〜！2027年は未年（ひつじどし）だよ🐑✨', '謹賀新年 2027！メェ〜いっぱいの幸せが訪れますように🐑🎍', 'Happy New Year! 今年は羊のようにフワッと軽やかにいこうね🐑✨'],
+          business: ['明けましておめでとうございます。令和9年・未年、羊のように穏やかで誠実な歩みを心がけてまいります🐑', '謹賀新年 2027！今年は未年、皆様とのご縁を毛糸のように温かく紡いでいける一年にしたいと存じます。', '明けましておめでとうございます！未年にちなみ、メェ〜いっぱい精進してまいります🎍'],
+          family: ['あけおめ！今年は未年だから、羊みたいにモコモコ温かく過ごそうね🐑✨', '明けましておめでとう！2027年も家族みんなでメェ〜いっぱい笑おうね🎍', 'Happy New Year 2027! 羊のように穏やかで平和な一年にしよう🐑'],
+          sns: ['あけおめ2027！未年だけに、メェ〜いっぱいの福が来ますように🐑🎍', '謹賀新年！2027年は羊のようにフワフワ穏やかに、でも芯は強くいきます🐑✨', 'Happy New Year 2027! フォロワーの皆様にメェ〜っちゃ良いことがありますように🌅']
+        }
+      },
+      bodies: {
+        formal: [
+          '昨年中は温かいご支援とご厚情をいただき、心より感謝申し上げます。',
+          '令和9年・未年が、皆様にとって穏やかで実り多き素晴らしい一年となりますようお祈り申し上げます。',
+          '新しい年を迎え、気持ちも新たに一歩ずつ精進してまいる所存です。',
+          '皆様のご健勝とご多幸を心よりお祈り申し上げます。'
+        ],
+        friendly: [
+          '昨年はたくさん笑って楽しい時間をありがとう！今年もいっぱい遊ぼうね。',
+          '2027年も美味しいものを食べて、笑顔あふれる最高の一年にしようね！',
+          '今年も無理しすぎず、お互い元気に楽しく駆け抜けよう！',
+          '未年らしく、穏やかで心地よい幸せがたくさん舞い込みますように。'
+        ],
+        humor: [
+          '今年は「羊が1匹、羊が2匹…」と数える間もなく幸せが押し寄せる一年になりますように！',
+          'お餅の食べすぎには気をつけつつ、2027年もモコモコと運気を膨らませていこうね！',
+          '迷える子羊になっても大丈夫、美味しいものを食べればだいたい解決する一年になるはず！',
+          '寒さに負けず、羊の毛並みのように温かくてフワッと優しい毎日を過ごしましょう！'
+        ]
+      },
+      closings: {
+        formal: {
+          friend: ['本年も変わらぬお付き合いのほど、よろしくお願いいたします。', '本年もどうぞよろしくお願い申し上げます。'],
+          business: ['本年も倍旧のご指導ご鞭撻を賜りますよう、よろしくお願い申し上げます。', '本年も変わらぬお引き立てのほど、よろしくお願い申し上げます。'],
+          family: ['本年もどうぞよろしくお願いいたします。また近いうちに顔を合わせましょう。', '皆様お身体を大切に、素晴らしいお正月をお過ごしください。'],
+          sns: ['本年もどうぞよろしくお願いいたします。', '2027年も引き続きよろしくお願いいたします🎍']
+        },
+        friendly: {
+          friend: ['今年も仲良くしてね！また近々ごはん行こう🙌', '2027年もよろしくね！素敵な一年になりますように✨'],
+          business: ['本年もどうぞよろしくお願いいたします！またお話しできるのを楽しみにしています。', '今年も一緒に良い一年にしていきましょう！よろしくお願いいたします。'],
+          family: ['今年もよろしくね！体調に気をつけて楽しいお正月を過ごしてね😊', 'またゆっくり話そうね！今年も元気でいよう🙌'],
+          sns: ['2027年も仲良くしてもらえたら嬉しいです！よろしくお願いします✨', '今年もマイペースに発信していきますので、よろしくお願いします🎍']
+        },
+        humor: {
+          friend: ['今年もメェ〜いっぱいよろしくね🐑🙌', '2027年も笑いジワが増えるくらい楽しもうね！よろしく〜🎍'],
+          business: ['本年も羊のように粘り強く取り組んでまいりますので、どうぞよろしくお願いいたします🐑', '本年も変わらぬご愛顧のほど、メェ〜いっぱいよろしくお願いいたします！'],
+          family: ['今年も家族みんなでモコモコ仲良く過ごそうね🐑✨', 'お年玉の代わりに特大の笑顔を送ります！今年もよろしくね🎍'],
+          sns: ['2027年もメェ〜いっぱいよろしくお願いします🐑✨ #謹賀新年2027', '今年も楽しく絡んでね！みんなに幸あれ〜🎍🐑']
+        }
+      }
+    };
+
+    function buildKeywordSentence(keyword, tone) {
+      if (!keyword) return '';
+      if (tone === 'formal') {
+        return `本年は「${keyword}」を目標に掲げ、より一層充実した一年にしたいと考えております。`;
+      } else if (tone === 'humor') {
+        return `今年の抱負はズバリ「${keyword}」！未年の追い風に乗ってメェ〜いっぱい頑張ります🐑`;
+      } else {
+        return `今年のテーマは「${keyword}」！ワクワクしながら楽しんでいきたいなと思ってます✨`;
+      }
+    }
+
+    function generateThreeGreetings() {
+      const target = document.getElementById('greetingTarget').value;
+      const tone = document.getElementById('greetingTone').value;
+      const keyword = document.getElementById('greetingKeyword').value.trim();
+
+      const openings = GREETING_DB.openings[tone][target];
+      const bodies = GREETING_DB.bodies[tone];
+      const closings = GREETING_DB.closings[tone][target];
+
+      const labels = [
+        '王道・バランス重視パターン',
+        '温かみ・想いが伝わるパターン',
+        'すっきり・送りやすいパターン'
+      ];
+
+      const patterns = [];
+      for (let i = 0; i < 3; i++) {
+        const op = openings[(i + Math.floor(Math.random() * openings.length)) % openings.length];
+        const bd = bodies[(i + Math.floor(Math.random() * bodies.length)) % bodies.length];
+        const kw = buildKeywordSentence(keyword, tone);
+        const cl = closings[(i + Math.floor(Math.random() * closings.length)) % closings.length];
+
+        let msg = '';
+        if (i === 0) {
+          msg = [op, bd, kw, cl].filter(Boolean).join('\n');
+        } else if (i === 1) {
+          msg = [op, kw, bd, cl].filter(Boolean).join('\n');
+        } else {
+          msg = [op, kw || bd, cl].filter(Boolean).join('\n');
+        }
+
+        patterns.push({ title: labels[i], message: msg });
+      }
+
+      renderGreetings(patterns);
+    }
+
+    function renderGreetings(patterns) {
+      const container = document.getElementById('greetingResults');
+      const wrapper = document.getElementById('greetingResultsWrapper');
+      container.innerHTML = '';
+
+      patterns.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-indigoNight/85 border border-goldLeaf/30 rounded-2xl p-5 flex flex-col gap-3 hover:border-goldLeaf/60 transition-colors';
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-2';
+
+        const titleEl = document.createElement('span');
+        titleEl.className = 'text-xs sm:text-sm font-serif font-bold text-goldLight';
+        titleEl.textContent = `案${idx + 1}：${item.title}`;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'px-3 py-1.5 rounded-lg bg-goldLeaf/20 hover:bg-goldLeaf/35 border border-goldLeaf/40 text-goldLight text-xs font-medium transition-all active:scale-95 shrink-0';
+        copyBtn.textContent = '📋 コピー';
+        copyBtn.addEventListener('click', () => copyTextToClipboard(item.message));
+
+        header.appendChild(titleEl);
+        header.appendChild(copyBtn);
+
+        const bodyEl = document.createElement('p');
+        bodyEl.className = 'text-sm text-slate-100 whitespace-pre-wrap leading-relaxed bg-black/25 p-3.5 rounded-xl border border-white/5';
+        bodyEl.textContent = item.message;
+
+        card.appendChild(header);
+        card.appendChild(bodyEl);
+        container.appendChild(card);
+      });
+
+      wrapper.classList.remove('hidden');
+    }
+
+    document.getElementById('greetingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      generateThreeGreetings();
+    });
+
+    document.getElementById('regenerateGreetingBtn').addEventListener('click', () => {
+      generateThreeGreetings();
+      showToast('🎲 新しい組み合わせで3パターンを作成しました！');
+    });
+  </script>
+</body>
+</html>
